@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adyen Trader - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            color: #333;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .trades-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .trades-section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            color: #333;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .buy {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .sell {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .last-trade {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .last-trade h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .last-trade-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .last-trade-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .last-trade-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+        
+        .last-trade-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .chart-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .chart-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        .chart-container img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Adyen Trader Dashboard</h1>
+            <p>Automated Trading System - Real-time Status</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Current Equity</div>
+                <div class="stat-value">${{ "%.2f"|format(equity) }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Trades</div>
+                <div class="stat-value">{{ trades|length }}</div>
+            </div>
+        </div>
+        
+        {% if chart %}
+        <div class="chart-section">
+            <h2>📈 Equity Performance</h2>
+            <div class="chart-container">
+                <img src="data:image/png;base64,{{ chart }}" alt="Equity Chart">
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if last_trade %}
+        <div class="last-trade">
+            <h3>🔔 Latest Trade</h3>
+            <div class="last-trade-details">
+                <div class="last-trade-item">
+                    <div class="last-trade-label">Symbol</div>
+                    <div class="last-trade-value">{{ last_trade.symbol }}</div>
+                </div>
+                <div class="last-trade-item">
+                    <div class="last-trade-label">Type</div>
+                    <div class="last-trade-value">{{ last_trade.type }}</div>
+                </div>
+                <div class="last-trade-item">
+                    <div class="last-trade-label">Quantity</div>
+                    <div class="last-trade-value">{{ last_trade.quantity }}</div>
+                </div>
+                <div class="last-trade-item">
+                    <div class="last-trade-label">Price</div>
+                    <div class="last-trade-value">${{ "%.2f"|format(last_trade.price|float) }}</div>
+                </div>
+                <div class="last-trade-item">
+                    <div class="last-trade-label">P&L</div>
+                    <div class="last-trade-value">${{ "%.2f"|format(last_trade.pnl|float) }}</div>
+                </div>
+                <div class="last-trade-item">
+                    <div class="last-trade-label">Time</div>
+                    <div class="last-trade-value">{{ last_trade.timestamp[:19] }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="trades-section">
+            <h2>📈 Trade History</h2>
+            {% if trades %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Symbol</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>P&L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for trade in trades %}
+                        <tr>
+                            <td>{{ trade.timestamp[:19] }}</td>
+                            <td><strong>{{ trade.symbol }}</strong></td>
+                            <td><span class="{{ 'buy' if 'BUY' in trade.type.upper() else 'sell' }}">{{ trade.type }}</span></td>
+                            <td>{{ trade.quantity }}</td>
+                            <td>${{ "%.2f"|format(trade.price|float) }}</td>
+                            <td>${{ "%.2f"|format(trade.pnl|float) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="no-data">
+                <p>No trades yet. Run the trading workflow to see data here.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+════════════════════════════════════════════════════════════════
+  KOPIEER DEZE ENVIRONMENT VARIABLES NAAR RAILWAY
+════════════════════════════════════════════════════════════════
+
+Ga naar je Railway project → Settings → Variables
+Klik "Add Variable" en voeg deze toe (1 voor 1):
+
+
+TWELVE_DATA_API_KEY
+59c79a713ae94f4ea2b177a48740ebf4
+
+AI_INTEGRATIONS_OPENAI_BASE_URL
+https://openai-proxy.replit.com/v1
+
+AI_INTEGRATIONS_OPENAI_API_KEY
+<haal deze van Replit: Settings → Secrets>
+
+NODE_ENV
+production
+
+PORT
+5000
+
+
+OPTIONEEL (als je PostgreSQL database toevoegt):
+DATABASE_URL
+<Railway vult dit automatisch als je PostgreSQL toevoegt>
+
+
+════════════════════════════════════════════════════════════════
+  KLAAR! Save en deploy
+════════════════════════════════════════════════════════════════
+
+Railway zal automatisch:
+1. Dependencies installeren (npm install)
+2. Start script draaien (./start.sh)
+3. Bot elke minuut laten draaien
+
+Check logs na 2 minuten voor:
+"✅ Status: SUCCESS"

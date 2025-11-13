@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  ADYEN TRADING BOT - RAILWAY DEPLOYMENT (GRATIS 24/7)
+═══════════════════════════════════════════════════════════════
+
+STAP 1: MAAK RAILWAY ACCOUNT
+→ Ga naar: https://railway.app
+→ Sign up met GitHub (gratis, $5/maand credit)
+→ Geen creditcard nodig voor start
+
+STAP 2: NIEUWE PROJECT
+→ Klik "New Project"
+→ Kies "Deploy from GitHub repo"
+→ Selecteer deze repo (of upload als ZIP)
+
+STAP 3: ENVIRONMENT VARIABLES (belangrijk!)
+Klik op je project → Settings → Variables → Add deze:
+
+TWELVE_DATA_API_KEY=59c79a713ae94f4ea2b177a48740ebf4
+AI_INTEGRATIONS_OPENAI_BASE_URL=https://openai-proxy.replit.com/v1
+AI_INTEGRATIONS_OPENAI_API_KEY=<jouw_replit_ai_key>
+NODE_ENV=production
+PORT=5000
+
+OPTIONEEL - Database (als je PostgreSQL wilt):
+→ Klik "New" → "Database" → "Add PostgreSQL"
+→ Railway linkt automatisch DATABASE_URL
+
+STAP 4: DEPLOY
+→ Railway start automatisch deployment
+→ Wacht 2-3 minuten
+→ Check Logs tab
+
+STAP 5: VERIFICATIE
+In de logs zie je elke minuut:
+"🚀 [Trading Workflow] Starting trading cycle"
+"✅ Status: SUCCESS"
+
+═══════════════════════════════════════════════════════════════
+  SUCCESS! BOT DRAAIT 24/7 GRATIS
+═══════════════════════════════════════════════════════════════
+
+✅ Geen browser open nodig
+✅ Auto-restart bij crashes
+✅ $5/maand gratis (genoeg voor bot)
+✅ Logs altijd beschikbaar
+
+MORGEN 09:30 CET: Eerste trading window!
+
+═══════════════════════════════════════════════════════════════
+
+PROBLEMEN?
+- Logs tonen errors → Check environment variables
+- Bot draait niet → Check start command: ./start.sh
+- Database errors → Voeg PostgreSQL toe via Railway
+
+Meer info: Lees RAILWAY_DEPLOY.md

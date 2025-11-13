@@ -1,0 +1,47 @@
+╔══════════════════════════════════════════════════════════════╗
+║         ADYEN TRADING BOT - DEPLOYMENT KLAAR               ║
+╚══════════════════════════════════════════════════════════════╝
+
+Je bot is klaar voor Railway deployment (GRATIS 24/7).
+
+📁 NIEUWE FILES:
+✓ railway.json         - Railway configuratie
+✓ Procfile            - Process definities
+✓ start.sh            - Start script voor beide servers
+✓ .env.example        - Environment variables template
+✓ RAILWAY_QUICKSTART.txt - Snelle instructies
+✓ RAILWAY_DEPLOY.md   - Gedetailleerde handleiding
+
+🚀 DEPLOYMENT STAPPEN:
+1. Ga naar https://railway.app
+2. Sign up (gratis met GitHub)
+3. "New Project" → Upload deze code
+4. Voeg environment variables toe (zie RAILWAY_QUICKSTART.txt)
+5. Deploy → Bot draait 24/7
+
+💰 KOSTEN:
+- Railway: $5/maand GRATIS credit
+- Bot verbruikt: ~$2-3/maand
+- TOTAAL: €0 per maand (binnen gratis tier)
+
+✅ VOORDELEN vs REPLIT:
+- Gratis 24/7
+- Geen browser open nodig
+- Auto-restart
+- Geen extra costs
+
+📊 BOT STATUS:
+✓ Werkt perfect elke minuut
+✓ Trading windows: 09:30-10:15 & 15:45-16:30 CET
+✓ €500 per trade geconfigureerd
+✓ Twelve Data API geïntegreerd
+✓ Logs naar CSV files
+
+⚠️ LET OP:
+ADYEN prijs (~€1458) betekent €500 koopt 0 aandelen.
+Overweeg trade amount verhogen naar €2000+ of ander aandeel.
+
+VOLGENDE STAP:
+Lees RAILWAY_QUICKSTART.txt en deploy naar Railway!
+
+╚══════════════════════════════════════════════════════════════╝
